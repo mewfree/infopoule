@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta
+      name="description"
+      content="Pouvez-vous avoir des poules dans votre cour à Montréal ? Vérifiez les règlements, projets pilotes et sources officielles pour les 19 arrondissements."
+    />
+    <link rel="canonical" href="https://info-poule.workers.dev/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://info-poule.workers.dev/" />
+    <link rel="alternate" hreflang="en-CA" href="https://info-poule.workers.dev/en" />
+    <link rel="alternate" hreflang="x-default" href="https://info-poule.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:site_name" content="info-poule" />
+    <meta property="og:title" content="info-poule · Poules urbaines par arrondissement à Montréal" />
+    <meta
+      property="og:description"
+      content="Pouvez-vous avoir des poules dans votre cour à Montréal ? Vérifiez les règlements, projets pilotes et sources officielles pour les 19 arrondissements."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="info-poule · Poules urbaines par arrondissement à Montréal" />
+    <meta
+      name="twitter:description"
+      content="Règlements, projets pilotes et sources officielles pour les poules urbaines dans les 19 arrondissements de Montréal."
+    />
+    <title>info-poule · Poules urbaines par arrondissement à Montréal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..650&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const s = localStorage.getItem("info-poule-theme");
+          const dark =
+            s === "dark" ||
+            (s !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.dataset.theme = "dark";
+        } catch {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "info-poule",
+        "description": "Répertoire indépendant des règlements sur la garde de poules pondeuses dans les 19 arrondissements de la Ville de Montréal.",
+        "inLanguage": ["fr-CA", "en-CA"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

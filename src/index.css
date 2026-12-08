@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #faf9f6;
+  --color-ink: #16181d;
+  --color-muted: #6b6b66;
+  --color-line: #dedbd2;
+  --color-wash: #efede6;
+  --color-accent: #1d4e89;
+  --color-positive: #1f6f4a;
+  --color-caution: #9a5b13;
+  --color-negative: #a62c2b;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0f1013;
+  --color-ink: #ecebe6;
+  --color-muted: #9a9a94;
+  --color-line: #2b2c31;
+  --color-wash: #1a1b20;
+  --color-accent: #8db6e8;
+  --color-positive: #72c79c;
+  --color-caution: #e0a95e;
+  --color-negative: #eb827f;
+}
+
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility numeral {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  font-size: 16px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
