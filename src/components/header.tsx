@@ -1,7 +1,6 @@
 import type { Locale } from "../data/types.ts";
 import { getDict, pathForRoute, type Route } from "../i18n.ts";
 import type { Theme } from "../lib/theme.ts";
-import { HenIcon } from "./chicken-art.tsx";
 
 const LOCALES: { code: Locale; label: string; name: string }[] = [
   { code: "fr", label: "FR", name: "Français (Canada)" },
@@ -24,7 +23,7 @@ export function Header({ route, theme, onTheme, onRoute }: Props) {
   const t = getDict(locale);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href={pathForRoute({ locale, boroughSlug: null })}
@@ -33,12 +32,9 @@ export function Header({ route, theme, onTheme, onRoute }: Props) {
             e.preventDefault();
             onRoute({ locale, boroughSlug: null });
           }}
-          className="group flex items-center gap-2"
+          className="font-display text-xl font-semibold tracking-tight text-ink"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink text-yolk transition-transform group-hover:-rotate-6">
-            <HenIcon className="h-4 w-4" />
-          </span>
-          <span className="text-lg font-semibold tracking-tight text-ink">{t.title}</span>
+          {t.title}
         </a>
 
         <div className="flex items-center gap-5">
@@ -62,7 +58,7 @@ export function Header({ route, theme, onTheme, onRoute }: Props) {
 
           <button
             type="button"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-wash hover:text-ink"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center text-muted transition-colors hover:text-ink"
             onClick={() => onTheme(theme === "dark" ? "light" : "dark")}
             aria-label={theme === "dark" ? t.themeLight : t.themeDark}
           >

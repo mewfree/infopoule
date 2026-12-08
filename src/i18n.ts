@@ -149,7 +149,7 @@ const FR: Dict = {
   },
   search: {
     label: "Rechercher un arrondissement, un quartier ou un code postal",
-    placeholder: "Arrondissement, quartier ou code postal (ex. Rosemont, Mile End, NDG, H2S)…",
+    placeholder: "Quartier, arrondissement ou code postal…",
     clear: "Effacer",
     quickPicksLabel: "Exemples :",
     allFilter: "Tous",
@@ -262,7 +262,7 @@ const EN: Dict = {
   },
   search: {
     label: "Search a borough, neighbourhood, or postal code",
-    placeholder: "Borough, neighbourhood, or postal code (e.g. Rosemont, Mile End, NDG, H2S)…",
+    placeholder: "Neighbourhood, borough, or postal code…",
     clear: "Clear",
     quickPicksLabel: "Try:",
     allFilter: "All",

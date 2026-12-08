@@ -14,6 +14,6 @@ export function applyTheme(theme: Theme): void {
   localStorage.setItem(KEY, theme);
   const meta = document.head.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "dark" ? "#111215" : "#fbf8f1");
+    meta.setAttribute("content", theme === "dark" ? "#121110" : "#f7f4ec");
   }
 }

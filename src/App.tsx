@@ -12,17 +12,6 @@ import { getDict, pathForRoute, routeFromPath, type Route } from "./i18n.ts";
 import { findReconstitutedCity, searchBoroughs, type StatusFilter } from "./lib/search.ts";
 import { applyTheme, readTheme, type Theme } from "./lib/theme.ts";
 
-const QUICK_PICKS = [
-  "Rosemont",
-  "Mile End",
-  "Hochelaga",
-  "NDG",
-  "Ahuntsic",
-  "Lachine",
-  "Verdun",
-  "Westmount",
-];
-
 export function App() {
   const [route, setRoute] = useState<Route>(() => routeFromPath(window.location.pathname));
   const [theme, setTheme] = useState<Theme>(readTheme);
@@ -81,12 +70,6 @@ export function App() {
 
   function handleSelectBorough(borough: Borough) {
     navigate({ locale, boroughSlug: borough.slug });
-    window.requestAnimationFrame(() => {
-      document.getElementById("verdict")?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-      });
-    });
   }
 
   function handleQueryChange(next: string) {
@@ -102,14 +85,14 @@ export function App() {
     <div className="min-h-dvh bg-paper text-ink">
       <Header route={route} theme={theme} onTheme={setTheme} onRoute={navigate} />
 
-      <main className="mx-auto max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pt-10">
-        {/* Punchy hero + instant search right above the map */}
+      <main className="mx-auto max-w-5xl px-4 pb-4 pt-9 sm:px-6 sm:pt-12">
+        {/* Direct editorial title + single search bar */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
               {t.heroTitle}
             </h1>
-            <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
+            <p className="font-mono text-[11px] uppercase tracking-[0.05em] text-muted">
               {t.verifiedPrefix}{" "}
               <time dateTime={DATA_VERIFIED_AT.iso} className="text-ink">
                 {DATA_VERIFIED_AT[locale]}
@@ -117,93 +100,53 @@ export function App() {
             </p>
           </div>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          <p className="max-w-2xl text-base leading-relaxed text-muted">
             {locale === "fr"
-              ? "4 arrondissements sur 19 l’autorisent — et aucun coq, nulle part. Cherchez votre quartier ou cliquez la carte."
-              : "4 of 19 boroughs allow hens — and zero roosters anywhere. Search your neighbourhood or click the map."}
+              ? "4 arrondissements sur 19 l’autorisent, aucun coq nulle part."
+              : "4 of 19 boroughs allow hens, zero roosters anywhere."}
           </p>
 
-          {/* Instant search bar */}
-          <div className="space-y-2.5">
-            <div className="relative">
-              <label htmlFor="borough-search" className="sr-only">
-                {t.search.label}
-              </label>
-              <input
-                id="borough-search"
-                type="search"
-                value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
-                placeholder={t.search.placeholder}
-                autoComplete="off"
-                spellCheck={false}
-                className="w-full rounded-xl border border-line bg-card px-4 py-3.5 pr-20 text-sm text-ink shadow-[0_1px_0_var(--color-line)] placeholder:text-muted focus:border-ink focus:outline-none sm:text-base"
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-md bg-wash px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-ink"
-                >
-                  {t.search.clear}
-                </button>
-              ) : null}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
-                {t.search.quickPicksLabel}
-              </span>
-              {QUICK_PICKS.map((pick) => (
-                <button
-                  key={pick}
-                  type="button"
-                  onClick={() => {
-                    setStatusFilter("all");
-                    handleQueryChange(pick);
-                  }}
-                  className="cursor-pointer rounded-full border border-line bg-card px-2.5 py-0.5 text-xs text-muted transition-colors hover:border-ink hover:text-ink"
-                >
-                  {pick}
-                </button>
-              ))}
-            </div>
+          <div className="relative max-w-xl pt-1">
+            <label htmlFor="borough-search" className="sr-only">
+              {t.search.label}
+            </label>
+            <input
+              id="borough-search"
+              type="search"
+              value={query}
+              onChange={(e) => handleQueryChange(e.target.value)}
+              placeholder={t.search.placeholder}
+              autoComplete="off"
+              spellCheck={false}
+              className={`w-full border border-ink/35 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:text-base ${
+                query ? "pr-20" : ""
+              }`}
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer px-2 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-muted hover:text-ink"
+              >
+                {t.search.clear}
+              </button>
+            ) : null}
           </div>
 
           {reconstituted ? (
-            <div className="rounded-xl border-l-3 border-accent bg-card px-4 py-3.5 text-sm shadow-[0_1px_0_var(--color-line)]">
+            <div className="max-w-xl border-l-2 border-accent pl-3.5 text-sm">
               <p className="font-semibold text-ink">
                 {t.search.reconstitutedTitle(reconstituted.name)}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 {t.search.reconstitutedBody(reconstituted.name)}
               </p>
             </div>
           ) : null}
         </div>
 
-        {/* Verdict card (when a borough is selected) + Interactive Montreal Map */}
-        <div className="mt-6 space-y-8 sm:mt-8 sm:space-y-10">
-          {selectedBorough ? (
-            <BoroughDetail
-              key={selectedBorough.slug}
-              borough={selectedBorough}
-              locale={locale}
-              onClose={() => navigate({ locale, boroughSlug: null })}
-              onShowOpen={() => {
-                setQuery("");
-                setStatusFilter("all");
-                navigate({ locale, boroughSlug: null });
-                window.requestAnimationFrame(() => {
-                  document.getElementById("directory")?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
-                });
-              }}
-            />
-          ) : null}
-
+        {/* Full-width interactive map + verdict underneath */}
+        <div className="mt-8 space-y-10">
           <MontrealMap
             locale={locale}
             selectedSlug={boroughSlug}
@@ -211,6 +154,18 @@ export function App() {
             onSelect={handleSelectBorough}
           />
 
+          {selectedBorough ? (
+            <BoroughDetail
+              key={selectedBorough.slug}
+              borough={selectedBorough}
+              locale={locale}
+              onClose={() => navigate({ locale, boroughSlug: null })}
+            />
+          ) : null}
+        </div>
+
+        {/* Full 19-borough index + legal framework */}
+        <div className="mt-14 space-y-14">
           <BoroughDirectory
             locale={locale}
             query={query}

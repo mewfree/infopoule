@@ -8,18 +8,18 @@ export function FrameworkSection({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="framework-heading"
-      className="grid gap-6 border-t border-line pt-10 lg:grid-cols-12"
+      className="grid gap-10 border-t border-ink pt-8 lg:grid-cols-12"
     >
       <div className="space-y-4 lg:col-span-7">
         <p className="kicker">{t.framework.kicker}</p>
-        <h2 id="framework-heading" className="text-xl font-semibold tracking-tight">
+        <h2 id="framework-heading" className="font-display text-2xl font-semibold tracking-tight">
           {t.framework.title}
         </h2>
         <p className="text-sm leading-relaxed text-muted">{t.framework.body1}</p>
         <p className="text-sm leading-relaxed text-muted">{t.framework.body2}</p>
 
-        <details className="rounded-xl border border-line bg-card px-4 py-3">
-          <summary className="cursor-pointer text-sm font-semibold text-ink">
+        <details className="border-t border-line pt-3">
+          <summary className="cursor-pointer text-sm font-medium text-ink">
             {t.framework.reconstitutedHeading}
           </summary>
           <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -33,7 +33,7 @@ export function FrameworkSection({ locale }: { locale: Locale }) {
 
       <div className="lg:col-span-5">
         <h3 className="kicker text-ink">{t.framework.sourcesHeading}</h3>
-        <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-card px-4">
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {REFERENCE_SOURCES.map((src) => (
             <li key={src.url} className="py-2.5">
               <a
@@ -53,10 +53,7 @@ export function FrameworkSection({ locale }: { locale: Locale }) {
                       : ""}
                   </span>
                 </span>
-                <span
-                  className="shrink-0 font-mono text-xs text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
-                  aria-hidden="true"
-                >
+                <span className="shrink-0 font-mono text-xs text-muted group-hover:text-ink" aria-hidden="true">
                   ↗
                 </span>
               </a>
