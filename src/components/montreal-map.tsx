@@ -82,7 +82,7 @@ export function MontrealMap({
           aria-label={
             locale === "fr"
               ? "Carte des arrondissements de Montréal indiquant où les poules sont permises"
-              : "Map of Montréal boroughs showing where backyard chickens are allowed"
+              : "Map of Montréal boroughs showing where chickens are allowed"
           }
         >
           <defs>

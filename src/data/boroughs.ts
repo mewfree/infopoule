@@ -109,7 +109,7 @@ export const BOROUGHS: Borough[] = [
       en: "Fenced backyard only, residential zones H1, H2 and H3 (single-family, duplex, triplex). At least 1.5 m from lot lines and 3 m from any door or window.",
     },
     dimensions: {
-      fr: "Min. 0,37 m²/poule à l’intérieur et 0,92 m²/poule dans l’enclos extérieur ; max. 10 m² au total et 2,5 m de hauteur.",
+      fr: "Min. 0,37 m²/poule à l’intérieur et 0,92 m²/poule dans l’enclos extérieur; max. 10 m² au total et 2,5 m de hauteur.",
       en: "Min. 0.37 m²/hen indoors and 0.92 m²/hen in outdoor run; max. 10 m² total area and 2.5 m height.",
     },
     summary: {
@@ -118,11 +118,11 @@ export const BOROUGHS: Borough[] = [
     },
     rules: [
       {
-        fr: "Minimum 2 et maximum 5 poules pondeuses ; aucun poussin ni poule de moins de 16 semaines.",
+        fr: "Minimum 2 et maximum 5 poules pondeuses; aucun poussin ni poule de moins de 16 semaines.",
         en: "Minimum 2 and maximum 5 laying hens; no chicks or hens under 16 weeks old.",
       },
       {
-        fr: "Coqs strictement interdits ; élevage de poussins et couveuses artificielles interdits.",
+        fr: "Coqs strictement interdits; élevage de poussins et couveuses artificielles interdits.",
         en: "Roosters strictly prohibited; hatching chicks and artificial incubators prohibited.",
       },
       {
@@ -134,7 +134,7 @@ export const BOROUGHS: Borough[] = [
         en: "Mandatory MAPAQ disease-prevention poster displayed permanently on the coop door.",
       },
       {
-        fr: "Vente d’œufs et abattage à domicile interdits ; fumier aux ordures dans un contenant hermétique uniquement.",
+        fr: "Vente d’œufs et abattage à domicile interdits; fumier aux ordures dans un contenant hermétique uniquement.",
         en: "Selling eggs and home slaughtering prohibited; manure must go in the garbage in an airtight container only.",
       },
     ],
@@ -334,7 +334,7 @@ export const BOROUGHS: Borough[] = [
       en: "One 4-season closed coop with an enclosed outdoor run, in the backyard only.",
     },
     dimensions: {
-      fr: "Min. 0,37 m²/poule à l’intérieur et 0,92 m²/poule dans l’enclos extérieur ; max. 10 m² au total.",
+      fr: "Min. 0,37 m²/poule à l’intérieur et 0,92 m²/poule dans l’enclos extérieur; max. 10 m² au total.",
       en: "Min. 0.37 m²/hen indoors and 0.92 m²/hen in outdoor run; max. 10 m² total footprint.",
     },
     summary: {
@@ -343,15 +343,15 @@ export const BOROUGHS: Borough[] = [
     },
     rules: [
       {
-        fr: "Minimum 2 et maximum 4 poules pondeuses ; poussins et poules de moins de 16 semaines interdits.",
+        fr: "Minimum 2 et maximum 4 poules pondeuses; poussins et poules de moins de 16 semaines interdits.",
         en: "Minimum 2 and maximum 4 laying hens; chicks and hens under 16 weeks prohibited.",
       },
       {
-        fr: "Coqs strictement interdits ; les poules doivent rester dans le poulailler ou sa volière en tout temps.",
+        fr: "Coqs strictement interdits; les poules doivent rester dans le poulailler ou sa volière en tout temps.",
         en: "Roosters strictly prohibited; hens must remain inside the coop or enclosed run at all times.",
       },
       {
-        fr: "Poulailler 4 saisons fermé avec volière en cour arrière uniquement ; vente d’œufs et abattage interdits.",
+        fr: "Poulailler 4 saisons fermé avec volière en cour arrière uniquement; vente d’œufs et abattage interdits.",
         en: "4-season closed coop with run in backyard only; selling eggs and home slaughtering prohibited.",
       },
       {
@@ -463,7 +463,7 @@ export const BOROUGHS: Borough[] = [
       en: "Summer 2021 (pilot project)",
     },
     registration: {
-      fr: "Inscription obligatoire et validation préalable par l’Éco de la Pointe-aux-Prairies (ÉcoPAP) ; limite de 50 poulaillers, premier arrivé, premier servi.",
+      fr: "Inscription obligatoire et validation préalable par l’Éco de la Pointe-aux-Prairies (ÉcoPAP); limite de 50 poulaillers, premier arrivé, premier servi.",
       en: "Mandatory registration and pre-approval by Éco de la Pointe-aux-Prairies (ÉcoPAP); capped at 50 coops, first come, first served.",
     },
     placement: {
@@ -480,7 +480,7 @@ export const BOROUGHS: Borough[] = [
     },
     rules: [
       {
-        fr: "Minimum 2 et maximum 4 poules par poulailler ; coqs strictement interdits.",
+        fr: "Minimum 2 et maximum 4 poules par poulailler; coqs strictement interdits.",
         en: "Minimum 2 and maximum 4 hens per coop; roosters strictly prohibited.",
       },
       {
@@ -492,7 +492,7 @@ export const BOROUGHS: Borough[] = [
         en: "Mandatory poultry-keeping course within 1 year of registration, plus courtesy home visits by ÉcoPAP.",
       },
       {
-        fr: "Affiche sanitaire (MAPAQ) installée en permanence à la vue sur le poulailler ; vente d’œufs interdite.",
+        fr: "Affiche sanitaire (MAPAQ) installée en permanence à la vue sur le poulailler; vente d’œufs interdite.",
         en: "Mandatory MAPAQ biosecurity poster kept visible on the coop; selling eggs prohibited.",
       },
     ],
@@ -552,7 +552,7 @@ export const BOROUGHS: Borough[] = [
       en: "Ordinances CE/21-012 (001) & CE/21-012 (002)",
     },
     effectiveSince: {
-      fr: "28 avril 2021 (domaine privé) ; 2011 (communautaire)",
+      fr: "28 avril 2021 (domaine privé); 2011 (communautaire)",
       en: "April 28, 2021 (private lots); 2011 (community)",
     },
     registration: {
@@ -573,7 +573,7 @@ export const BOROUGHS: Borough[] = [
     },
     rules: [
       {
-        fr: "Minimum 2 et maximum 4 poules par poulailler ; coqs strictement interdits.",
+        fr: "Minimum 2 et maximum 4 poules par poulailler; coqs strictement interdits.",
         en: "Minimum 2 and maximum 4 hens per coop; roosters strictly prohibited.",
       },
       {
@@ -585,11 +585,11 @@ export const BOROUGHS: Borough[] = [
         en: "Minimum setbacks: 0.6 m from property lines (except street-facing) and 3 m from the rear facade of a building.",
       },
       {
-        fr: "Les poules doivent rester en permanence à l’intérieur d’un poulailler fermé ; inscription renouvelée chaque année.",
+        fr: "Les poules doivent rester en permanence à l’intérieur d’un poulailler fermé; inscription renouvelée chaque année.",
         en: "Hens must remain inside a closed coop at all times; registration must be renewed every year.",
       },
       {
-        fr: "Vente d’œufs et abattage interdits ; affiche MAPAQ obligatoire à l’entrée du poulailler ; déchets et fumier aux ordures dans un contenant hermétique.",
+        fr: "Vente d’œufs et abattage interdits; affiche MAPAQ obligatoire à l’entrée du poulailler; déchets et fumier aux ordures dans un contenant hermétique.",
         en: "Selling eggs and slaughtering prohibited; mandatory MAPAQ poster at the coop entrance; waste and manure in airtight garbage containers only.",
       },
       {

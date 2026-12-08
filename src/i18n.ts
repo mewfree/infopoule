@@ -125,15 +125,15 @@ export type Dict = {
 
 const FR: Dict = {
   title: "info-poule",
-  pageTitle: "info-poule · Poules urbaines par arrondissement à Montréal",
+  pageTitle: "info-poule · Poules à Montréal",
   pageDescription:
-    "Pouvez-vous avoir des poules dans votre cour à Montréal ? Règlements, projets pilotes et sources officielles pour les 19 arrondissements.",
-  boroughPageTitle: (name) => `${name} · Poules urbaines | info-poule`,
+    "Pouvez-vous avoir des poules à Montréal? Règlements, projets pilotes et sources officielles pour les 19 arrondissements.",
+  boroughPageTitle: (name) => `${name} · info-poule`,
   themeLight: "Passer au thème clair",
   themeDark: "Passer au thème sombre",
   langSwitchLabel: "Langue",
   heroKicker: "Montréal · Règlement 21-012",
-  heroTitle: "Pouvez-vous avoir des poules dans votre cour à Montréal ?",
+  heroTitle: "Pouvez-vous avoir des poules à Montréal?",
   heroLead:
     "À Montréal, la garde de poules pondeuses est interdite par défaut — seuls certains arrondissements l’autorisent par ordonnance municipale.",
   verifiedPrefix: "Données vérifiées le",
@@ -216,7 +216,7 @@ const FR: Dict = {
       "Le Règlement sur l’encadrement des animaux domestiques (21-012) s’applique aux 19 arrondissements de la Ville de Montréal et interdit de base tous les galliformes (poules, cailles, dindons, paons, faisans).",
     body2:
       "En vertu de l’article 66 de ce règlement, le comité exécutif peut toutefois édicter des ordonnances à la demande d’un conseil d’arrondissement pour autoriser la garde de poules pondeuses — soit de façon permanente, soit par projet pilote.",
-    reconstitutedHeading: "Et les 15 villes liées de l’île ?",
+    reconstitutedHeading: "Et les 15 villes liées de l’île?",
     reconstitutedIntro:
       "Les municipalités reconstituées de l’agglomération ne sont pas régies par le règlement 21-012 et adoptent leurs propres règlements :",
     sourcesHeading: "Sources de référence",
@@ -238,15 +238,15 @@ const FR: Dict = {
 
 const EN: Dict = {
   title: "info-poule",
-  pageTitle: "info-poule · Backyard chickens by Montréal borough",
+  pageTitle: "info-poule · Chickens in Montréal",
   pageDescription:
-    "Can you keep backyard chickens in Montréal? Rules, pilot projects, and official sources for all 19 boroughs.",
-  boroughPageTitle: (name) => `${name} · Backyard chickens | info-poule`,
+    "Can you keep chickens in Montréal? Rules, pilot projects, and official sources for all 19 boroughs.",
+  boroughPageTitle: (name) => `${name} · info-poule`,
   themeLight: "Switch to light theme",
   themeDark: "Switch to dark theme",
   langSwitchLabel: "Language",
   heroKicker: "Montréal · By-law 21-012",
-  heroTitle: "Can you keep backyard chickens in Montréal?",
+  heroTitle: "Can you keep chickens in Montréal?",
   heroLead:
     "Keeping laying hens is prohibited by default across Montréal — only a handful of boroughs allow them through specific municipal ordinances.",
   verifiedPrefix: "Data verified",
@@ -324,7 +324,7 @@ const EN: Dict = {
   },
   framework: {
     kicker: "Legal framework",
-    title: "How backyard chicken rules work in Montréal",
+    title: "How chicken rules work in Montréal",
     body1:
       "The By-law concerning domestic animals (21-012) applies across all 19 boroughs of the City of Montréal and bans all galliformes (chickens, quail, turkeys, peacocks, pheasants) by default.",
     body2:

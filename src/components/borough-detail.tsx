@@ -5,7 +5,7 @@ import { EggIcon, HenIcon, VerdictMascot } from "./chicken-art.tsx";
 import { StatusBadge } from "./status-badge.tsx";
 
 const VERDICT_BIG: Record<ChickenStatus, { fr: string; en: string; color: string }> = {
-  allowed: { fr: "Oui !", en: "Yes!", color: "text-positive" },
+  allowed: { fr: "Oui!", en: "Yes!", color: "text-positive" },
   pilot: { fr: "Oui, projet pilote", en: "Yes, pilot project", color: "text-caution" },
   prohibited: { fr: "Non…", en: "Nope…", color: "text-negative" },
 };
@@ -76,7 +76,7 @@ export function BoroughDetail({ borough, locale, onClose, onShowOpen }: Props) {
                 borough.status === "prohibited"
                   ? undefined
                   : locale === "fr"
-                    ? "Cot-cot !"
+                    ? "Cot-cot!"
                     : "Cluck!"
               }
               className={
@@ -147,9 +147,7 @@ export function BoroughDetail({ borough, locale, onClose, onShowOpen }: Props) {
                   {locale === "fr" ? "Simulateur de récolte" : "Egg harvest estimator"}
                 </p>
                 <p className="mt-1 text-sm font-medium text-ink">
-                  {locale === "fr"
-                    ? "Combien de poules dans votre cour ?"
-                    : "How many hens in your backyard?"}
+                  {locale === "fr" ? "Combien de poules?" : "How many hens?"}
                 </p>
               </div>
 
@@ -221,7 +219,7 @@ export function BoroughDetail({ borough, locale, onClose, onShowOpen }: Props) {
                     ~{avgOmelettes} {locale === "fr" ? "omelettes" : "omelettes"}
                   </p>
                   <p className="text-[11px] text-muted">
-                    {locale === "fr" ? "vente d’œufs interdite — à partager !" : "no selling eggs — share them!"}
+                    {locale === "fr" ? "vente d’œufs interdite — à partager!" : "no selling eggs — share them!"}
                   </p>
                 </div>
               </div>
@@ -231,8 +229,8 @@ export function BoroughDetail({ borough, locale, onClose, onShowOpen }: Props) {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-wash/45 px-4 py-3 text-sm">
             <span className="text-muted">
               {locale === "fr"
-                ? "Envie d’œufs frais quand même ? 4 arrondissements montréalais l’autorisent."
-                : "Still dreaming of fresh eggs? 4 Montréal boroughs allow backyard hens."}
+                ? "Envie d’œufs frais quand même? 4 arrondissements montréalais l’autorisent."
+                : "Still want fresh eggs? 4 Montréal boroughs allow hens."}
             </span>
             <button
               type="button"
