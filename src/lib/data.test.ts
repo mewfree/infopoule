@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BOROUGH_SHAPES } from "../data/borough-paths.ts";
 import { BOROUGHS } from "../data/boroughs.ts";
 import { RECONSTITUTED_CITIES, REFERENCE_SOURCES } from "../data/sources.ts";
 import { pathForRoute, routeFromPath } from "../i18n.ts";
@@ -46,6 +47,16 @@ describe("borough dataset integrity", () => {
   it("lists all 15 reconstituted municipalities and reference sources", () => {
     expect(RECONSTITUTED_CITIES).toHaveLength(15);
     expect(REFERENCE_SOURCES.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("includes SVG map geometry for every one of the 19 boroughs", () => {
+    for (const b of BOROUGHS) {
+      const shape = BOROUGH_SHAPES[b.slug];
+      expect(shape).toBeDefined();
+      expect(shape.d.length).toBeGreaterThan(20);
+      expect(shape.cx).toBeGreaterThan(0);
+      expect(shape.cy).toBeGreaterThan(0);
+    }
   });
 });
 

@@ -1,6 +1,7 @@
 import type { Locale } from "../data/types.ts";
 import { getDict, pathForRoute, type Route } from "../i18n.ts";
 import type { Theme } from "../lib/theme.ts";
+import { HenIcon } from "./chicken-art.tsx";
 
 const LOCALES: { code: Locale; label: string; name: string }[] = [
   { code: "fr", label: "FR", name: "Français (Canada)" },
@@ -32,12 +33,12 @@ export function Header({ route, theme, onTheme, onRoute }: Props) {
             e.preventDefault();
             onRoute({ locale, boroughSlug: null });
           }}
-          className="flex items-center gap-2"
+          className="group flex items-center gap-2"
         >
-          <span className="text-lg font-semibold tracking-tight text-ink">{t.title}</span>
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.04em] text-muted sm:inline">
-            MTL
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink text-yolk transition-transform group-hover:-rotate-6">
+            <HenIcon className="h-4 w-4" />
           </span>
+          <span className="text-lg font-semibold tracking-tight text-ink">{t.title}</span>
         </a>
 
         <div className="flex items-center gap-5">
@@ -61,7 +62,7 @@ export function Header({ route, theme, onTheme, onRoute }: Props) {
 
           <button
             type="button"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center text-muted transition-colors hover:text-ink"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-wash hover:text-ink"
             onClick={() => onTheme(theme === "dark" ? "light" : "dark")}
             aria-label={theme === "dark" ? t.themeLight : t.themeDark}
           >

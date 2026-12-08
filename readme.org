@@ -77,8 +77,8 @@ npm run dev
 
 #+begin_example
 src/
-  data/          Données sourcées des 19 arrondissements et villes liées
-  components/    Interface éditoriale (recherche, tableau, fiche, cadre légal)
+  data/          Données sourcées des 19 arrondissements, villes liées et carte SVG
+  components/    Carte interactive, verdict illustré, simulateur d'œufs et répertoire
   lib/           Recherche normalisée, gestion du thème et tests
   i18n.ts        Routes et textes FR-CA / EN-CA
 public/          Favicon SVG
