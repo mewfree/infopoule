@@ -5,7 +5,9 @@ export type LocalizedText = {
   en: string;
 };
 
-export type ChickenStatus = "allowed" | "pilot" | "prohibited";
+export type TerritoryKind = "borough" | "city";
+
+export type ChickenStatus = "allowed" | "pilot" | "restricted" | "prohibited";
 
 export type SourceRef = {
   title: LocalizedText;
@@ -17,6 +19,7 @@ export type SourceRef = {
 export type Borough = {
   slug: string;
   code: string;
+  kind: TerritoryKind;
   name: string;
   shortName?: string;
   neighbourhoods: string[];
@@ -36,9 +39,4 @@ export type Borough = {
   note?: LocalizedText;
   sources: SourceRef[];
   boroughUrl: string;
-};
-
-export type ReconstitutedCity = {
-  name: string;
-  aliases: string[];
 };

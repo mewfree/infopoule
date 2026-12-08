@@ -1,11 +1,11 @@
 #+title: info-poule
-#+subtitle: Poules urbaines par arrondissement à Montréal
+#+subtitle: Poules sur l'île de Montréal (19 arrondissements et 15 villes liées)
 #+language: fr
 
-Site statique simple pour vérifier si vous pouvez avoir des poules pondeuses dans votre cour arrière dans l'un des 19 arrondissements de la Ville de Montréal.
+Site statique simple pour vérifier si vous pouvez garder des poules pondeuses dans votre arrondissement ou ville liée sur l'île de Montréal.
 
 #+begin_quote
-*Non officiel.* Outil citoyen indépendant basé sur les pages et ordonnances publiques de la Ville de Montréal (=montreal.ca=). Avant d'aménager un poulailler, validez toujours votre admissibilité auprès du 311 ou de votre bureau d'arrondissement.
+*Non officiel.* Outil citoyen indépendant basé sur les pages et règlements publics de la Ville de Montréal (=montreal.ca=) et des 15 villes liées de l'agglomération. Avant d'aménager un poulailler, validez toujours votre admissibilité auprès du 311 ou de votre hôtel de ville.
 #+end_quote
 
 Interface en *français (Canada)* par défaut, avec version *anglaise (Canada)* sur =/en=.
@@ -16,6 +16,7 @@ Interface en *français (Canada)* par défaut, avec version *anglaise (Canada)* 
 |-------------+------------------------------------------------|
 | Front       | Vite + React + TypeScript                      |
 | Style       | Tailwind CSS v4                                |
+| Carte       | SVG statique (34 polygones, Données ouvertes)  |
 | Hébergement | Cloudflare Workers (static assets, =info-poule=) |
 | Qualité     | oxlint + Vitest                                |
 
@@ -23,30 +24,33 @@ Interface en *français (Canada)* par défaut, avec version *anglaise (Canada)* 
 
 Données vérifiées le *7 décembre 2026*.
 
-À l'échelle de la Ville de Montréal, le *Règlement sur l'encadrement des animaux domestiques (21-012)* interdit les galliformes (poules, cailles, dindons, paons, faisans) sur tout le territoire, sauf exception par ordonnance du comité exécutif (article 66).
+Sur l'île de Montréal, *6 territoires sur 34* permettent la garde de poules (4 arrondissements de la Ville de Montréal et 2 villes liées). Les coqs sont interdits partout.
 
-| Arrondissement                                | Statut        | Poules | Base réglementaire                                |
-|-----------------------------------------------+---------------+--------+---------------------------------------------------|
-| Rosemont–La Petite-Patrie                     | Autorisé      | 2 à 4  | Ordonnances CE/21-012 (001) et (002)              |
-| Ahuntsic-Cartierville                         | Projet pilote | 2 à 5  | Ordonnance n° 5 du règlement 21-012               |
-| Mercier–Hochelaga-Maisonneuve                 | Projet pilote | 2 à 4  | Ordonnance n° 6 du règlement 21-012 (à confirmer) |
-| Rivière-des-Prairies–Pointe-aux-Trembles      | Projet pilote | 2 à 4  | Ordonnance n° 3 du règlement 21-012 (ÉcoPAP)      |
-| Les 15 autres arrondissements de Montréal     | Interdit      | —      | Règlement 21-012 (aucune ordonnance en vigueur)   |
+| Territoire                               | Type           | Statut          | Poules | Base réglementaire                                |
+|------------------------------------------+----------------+-----------------+--------+---------------------------------------------------|
+| Rosemont–La Petite-Patrie                | Arrondissement | Autorisé        | 2 à 4  | Ordonnances CE/21-012 (001) et (002)              |
+| Montréal-Est                             | Ville liée     | Autorisé        | Max. 4 | Règlement n° 738 (738-12) et Zonage n° 58-2016    |
+| Ahuntsic-Cartierville                    | Arrondissement | Projet pilote   | 2 à 5  | Ordonnance n° 5 du règlement 21-012               |
+| Mercier–Hochelaga-Maisonneuve            | Arrondissement | Projet pilote   | 2 à 4  | Ordonnance n° 6 du règlement 21-012 (à confirmer) |
+| Rivière-des-Prairies–Pointe-aux-Trembles | Arrondissement | Projet pilote   | 2 à 4  | Ordonnance n° 3 du règlement 21-012 (ÉcoPAP)      |
+| Senneville                               | Ville liée     | Zone restreinte | Max. 3 | Règlement de zonage n° 448 (zone RR-02 seulement) |
+| 15 autres arrondissements de Montréal    | Arrondissement | Interdit        | —      | Règlement 21-012 (aucune ordonnance en vigueur)   |
+| 13 autres villes liées de l'île          | Ville liée     | Interdit        | —      | Règlements municipaux propres à chaque ville      |
 
 Note sur *Lachine* : lors de la séance du 6 octobre 2026, le conseil d'arrondissement a recommandé au comité exécutif d'édicter une ordonnance pour un projet pilote; tant que celle-ci n'est pas en vigueur, la garde demeure interdite.
-
-Note sur les *15 villes liées* (Westmount, Mont-Royal, Côte-Saint-Luc, Pointe-Claire, Dorval, etc.) : elles ne font pas partie des 19 arrondissements de la Ville de Montréal et ont leurs propres règlements municipaux.
 
 ** Sources officielles principales
 
 - Ville de Montréal — [[https://montreal.ca/sujets/lapins-poules-et-cochons][Lapins, poules et cochons]] (m. à j. 25 nov. 2026)
 - City of Montréal — [[https://montreal.ca/en/topics/rabbits-pigs-and-chickens][Rabbits, pigs and chickens]] (m. à j. 25 nov. 2026)
 - Ville de Montréal — [[https://montreal.ca/reglements-municipaux/recherche/60d7f1c2fd6531e4155a66e7][Règlement sur l'encadrement des animaux domestiques (21-012)]]
-- Ville de Montréal — [[https://montreal.ca/articles/animaux-de-compagnie-nombre-et-especes-autorises-67567][Animaux de compagnie : nombre et espèces autorisés]]
 - Rosemont–La Petite-Patrie — [[https://montreal.ca/articles/garde-de-poules-rosemont-la-petite-patrie-15248][Garde de poules à Rosemont–La Petite-Patrie]] (m. à j. 24 févr. 2026)
 - Ahuntsic-Cartierville — [[https://montreal.ca/articles/garde-de-poules-pondeuses-ahuntsic-cartierville-19594][Garde de poules pondeuses à Ahuntsic-Cartierville]] (m. à j. 12 juin 2025) et [[https://portail-m4s.s3.montreal.ca/pdf/21-012_ordonnance-5_poules_ac-2.pdf][Ordonnance n° 5 (PDF)]]
 - Rivière-des-Prairies–Pointe-aux-Trembles — [[https://montreal.ca/articles/projet-pilote-pour-la-garde-de-poules-pondeuses-rdp-pat-14567][Projet pilote pour la garde de poules pondeuses à RDP-PAT]] (m. à j. 25 mars 2026) et [[https://www.ecopap.ca/][ÉcoPAP]]
 - Mercier–Hochelaga-Maisonneuve — [[https://montreal.ca/articles/comment-obtenir-un-permis-ou-un-certificat-dautorisation-dans-mhm-11789][Permis et certificats d'autorisation dans MHM]] (m. à j. 30 oct. 2026)
+- Ville de Montréal-Est — [[https://ville.montreal-est.qc.ca/environnement/animaux/][Animaux (section Poules)]]
+- Village de Senneville — [[https://www.senneville.ca/municipalite/reglementation-et-politiques/reglements-municipaux/][Règlements municipaux (Zonage n° 448)]]
+- Données ouvertes de Montréal — [[https://www.donneesquebec.ca/recherche/dataset/vmtl-limites-administratives-agglomeration][Limites administratives de l'agglomération (GeoJSON, CC-BY 4.0)]]
 - Gouvernement du Québec (MAPAQ) — [[https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/agriculture-urbaine/elevage-poules-en-ville][Élevage de poules en ville]]
 - Cultive ta ville (AU/LAB) — [[https://cultivetaville.com/fr/encyclopedie/petits-elevages-urbains--garde-poules-pondeuses/][Petits élevages urbains : la garde de poules]]
 
@@ -69,16 +73,16 @@ npm run dev
 * Routes & i18n
 
 - =/= — Français (Canada), vue d'ensemble
-- =/<arrondissement>= — Français (Canada), fiche directe (ex. =/rosemont-la-petite-patrie=)
+- =/<territoire>= — Français (Canada), fiche directe (ex. =/rosemont-la-petite-patrie=, =/montreal-est=, =/senneville=)
 - =/en= — Anglais (Canada), vue d'ensemble
-- =/en/<arrondissement>= — Anglais (Canada), fiche directe (ex. =/en/le-plateau-mont-royal=)
+- =/en/<territoire>= — Anglais (Canada), fiche directe (ex. =/en/westmount=)
 
 * Structure
 
 #+begin_example
 src/
-  data/          Données sourcées des 19 arrondissements, villes liées et carte SVG
-  components/    Carte interactive, verdict illustré, simulateur d'œufs et répertoire
+  data/          Données sourcées des 34 territoires et géométrie SVG officielle
+  components/    Carte interactive, fiche verdict, index et cadre légal
   lib/           Recherche normalisée, gestion du thème et tests
   i18n.ts        Routes et textes FR-CA / EN-CA
 public/          Favicon SVG

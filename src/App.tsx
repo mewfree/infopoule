@@ -9,7 +9,7 @@ import { Header } from "./components/header.tsx";
 import { MontrealMap } from "./components/montreal-map.tsx";
 import { SiteFooter } from "./components/site-footer.tsx";
 import { getDict, pathForRoute, routeFromPath, type Route } from "./i18n.ts";
-import { findReconstitutedCity, searchBoroughs, type StatusFilter } from "./lib/search.ts";
+import { searchBoroughs, type StatusFilter } from "./lib/search.ts";
 import { applyTheme, readTheme, type Theme } from "./lib/theme.ts";
 
 export function App() {
@@ -25,7 +25,6 @@ export function App() {
     : null;
 
   const matches = searchBoroughs(query, statusFilter);
-  const reconstituted = query.trim() ? findReconstitutedCity(query) : null;
   const hasFilter = Boolean(query.trim()) || statusFilter !== "all";
   const highlightedSlugs = hasFilter ? new Set(matches.map((m) => m.borough.slug)) : null;
 
@@ -100,11 +99,7 @@ export function App() {
             </p>
           </div>
 
-          <p className="max-w-2xl text-base leading-relaxed text-muted">
-            {locale === "fr"
-              ? "4 arrondissements sur 19 l’autorisent, aucun coq nulle part."
-              : "4 of 19 boroughs allow hens, zero roosters anywhere."}
-          </p>
+          <p className="max-w-2xl text-base leading-relaxed text-muted">{t.heroSubtitle}</p>
 
           <div className="relative max-w-xl pt-1">
             <label htmlFor="borough-search" className="sr-only">
@@ -132,17 +127,6 @@ export function App() {
               </button>
             ) : null}
           </div>
-
-          {reconstituted ? (
-            <div className="max-w-xl border-l-2 border-accent pl-3.5 text-sm">
-              <p className="font-semibold text-ink">
-                {t.search.reconstitutedTitle(reconstituted.name)}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
-                {t.search.reconstitutedBody(reconstituted.name)}
-              </p>
-            </div>
-          ) : null}
         </div>
 
         {/* Full-width interactive map + verdict underneath */}
@@ -164,7 +148,7 @@ export function App() {
           ) : null}
         </div>
 
-        {/* Full 19-borough index + legal framework */}
+        {/* Full 34-territory index + legal framework */}
         <div className="mt-14 space-y-14">
           <BoroughDirectory
             locale={locale}

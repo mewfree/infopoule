@@ -1,5 +1,5 @@
 import { CITY_WIDE_SOURCES } from "./sources.ts";
-import type { Borough, SourceRef } from "./types.ts";
+import type { Borough, LocalizedText, SourceRef } from "./types.ts";
 
 function prohibitedBorough(config: {
   slug: string;
@@ -16,6 +16,7 @@ function prohibitedBorough(config: {
   return {
     slug: config.slug,
     code: config.code,
+    kind: "borough",
     name: config.name,
     shortName: config.shortName,
     neighbourhoods: config.neighbourhoods,
@@ -34,8 +35,8 @@ function prohibitedBorough(config: {
     placement: null,
     dimensions: null,
     summary: {
-      fr: `La garde de poules pondeuses en cour arrière est interdite dans ${config.name}. Aucune ordonnance d’arrondissement n’est en vigueur en vertu du règlement 21-012.`,
-      en: `Keeping backyard laying hens is prohibited in ${config.name}. No borough ordinance is currently in force under By-law 21-012.`,
+      fr: `La garde de poules pondeuses est interdite dans ${config.name}. Aucune ordonnance d’arrondissement n’est en vigueur en vertu du règlement 21-012.`,
+      en: `Keeping laying hens is prohibited in ${config.name}. No borough ordinance is currently in force under By-law 21-012.`,
     },
     rules: [
       {
@@ -47,7 +48,7 @@ function prohibitedBorough(config: {
         en: "No residential permit or pilot project is currently active in this borough.",
       },
       {
-        fr: "Pour signaler une évolution réglementaire ou vérifier un projet communautaire, contactez le 311 ou votre bureau d’arrondissement.",
+        fr: "Pour vérifier une évolution réglementaire ou un projet communautaire, contactez le 311 ou votre bureau d’arrondissement.",
         en: "To verify any regulatory update or community exception, contact 311 or your borough office.",
       },
     ],
@@ -70,10 +71,53 @@ function prohibitedBorough(config: {
   };
 }
 
+function prohibitedCity(config: {
+  slug: string;
+  code: string;
+  name: string;
+  shortName?: string;
+  neighbourhoods: string[];
+  postalPrefixes: string[];
+  legalBasis: LocalizedText;
+  summary: LocalizedText;
+  rules: LocalizedText[];
+  note?: LocalizedText;
+  boroughUrl: string;
+  sources: SourceRef[];
+}): Borough {
+  return {
+    slug: config.slug,
+    code: config.code,
+    kind: "city",
+    name: config.name,
+    shortName: config.shortName,
+    neighbourhoods: config.neighbourhoods,
+    postalPrefixes: config.postalPrefixes,
+    status: "prohibited",
+    hens: null,
+    roostersAllowed: false,
+    coopCap: null,
+    legalBasis: config.legalBasis,
+    effectiveSince: null,
+    registration: null,
+    placement: null,
+    dimensions: null,
+    summary: config.summary,
+    rules: config.rules,
+    note: config.note,
+    sources: config.sources,
+    boroughUrl: config.boroughUrl,
+  };
+}
+
 export const BOROUGHS: Borough[] = [
+  // =========================================================================
+  // 19 BOROUGHS OF THE CITY OF MONTRÉAL (ARRONDISSEMENTS)
+  // =========================================================================
   {
     slug: "ahuntsic-cartierville",
     code: "AC",
+    kind: "borough",
     name: "Ahuntsic-Cartierville",
     shortName: "Ahuntsic-Cartierville",
     neighbourhoods: [
@@ -292,6 +336,7 @@ export const BOROUGHS: Borough[] = [
   {
     slug: "mercier-hochelaga-maisonneuve",
     code: "MHM",
+    kind: "borough",
     name: "Mercier–Hochelaga-Maisonneuve",
     shortName: "MHM",
     neighbourhoods: [
@@ -438,6 +483,7 @@ export const BOROUGHS: Borough[] = [
   {
     slug: "riviere-des-prairies-pointe-aux-trembles",
     code: "RDPPAT",
+    kind: "borough",
     name: "Rivière-des-Prairies–Pointe-aux-Trembles",
     shortName: "RDP–PAT",
     neighbourhoods: [
@@ -521,6 +567,7 @@ export const BOROUGHS: Borough[] = [
   {
     slug: "rosemont-la-petite-patrie",
     code: "RPP",
+    kind: "borough",
     name: "Rosemont–La Petite-Patrie",
     shortName: "Rosemont–La Petite-Patrie",
     neighbourhoods: [
@@ -568,8 +615,8 @@ export const BOROUGHS: Borough[] = [
       en: "One closed coop per lot, winterized for 4 seasons (recommended winter comfort range: 10 °C to 28 °C).",
     },
     summary: {
-      fr: "Seul arrondissement montréalais où la garde de poules pondeuses sur le domaine privé est autorisée de façon permanente (depuis le 28 avril 2021), sans plafond de poulaillers, avec inscription annuelle obligatoire.",
-      en: "The only Montréal borough where private backyard hens are permanently authorized (since April 28, 2021), with no borough-wide coop cap and mandatory annual registration.",
+      fr: "Seul arrondissement de la Ville de Montréal où la garde de poules sur le domaine privé est autorisée de façon permanente (depuis le 28 avril 2021), sans plafond de poulaillers.",
+      en: "The only City of Montréal borough where private backyard hens are permanently authorized (since April 28, 2021), with no borough-wide coop cap.",
     },
     rules: [
       {
@@ -664,8 +711,8 @@ export const BOROUGHS: Borough[] = [
     ],
     postalPrefixes: ["H3E", "H4G", "H4H"],
     note: {
-      fr: "Le Plan de développement de la communauté nourricière (2023–2026) de Verdun prévoyait d’évaluer un éventuel projet pilote, mais la garde de poules demeure interdite en cour arrière.",
-      en: "Verdun’s 2023–2026 Nourishing Community Plan called for assessing a possible pilot project, but backyard chickens remain prohibited.",
+      fr: "Le Plan de développement de la communauté nourricière (2023–2026) de Verdun prévoyait d’évaluer un éventuel projet pilote, mais la garde de poules demeure interdite.",
+      en: "Verdun’s 2023–2026 Nourishing Community Plan called for assessing a possible pilot project, but chickens remain prohibited.",
     },
   }),
   prohibitedBorough({
@@ -696,7 +743,7 @@ export const BOROUGHS: Borough[] = [
     postalPrefixes: ["H2K", "H2L", "H2X", "H2Y", "H2Z", "H3A", "H3B", "H3C", "H3G", "H3H"],
     note: {
       fr: "Ne pas confondre l’arrondissement montréalais de Ville-Marie (où les poules résidentielles sont interdites) avec la Ville de Ville-Marie en Abitibi-Témiscamingue.",
-      en: "Not to be confused with the town of Ville-Marie in Abitibi-Témiscamingue — residential backyard hens are prohibited in Montréal’s Ville-Marie borough.",
+      en: "Not to be confused with the town of Ville-Marie in Abitibi-Témiscamingue — residential hens are prohibited in Montréal’s Ville-Marie borough.",
     },
   }),
   prohibitedBorough({
@@ -716,5 +763,734 @@ export const BOROUGHS: Borough[] = [
       "Jean-Talon",
     ],
     postalPrefixes: ["H1Z", "H2A", "H2E", "H2P", "H2R", "H3N"],
+  }),
+
+  // =========================================================================
+  // 15 INDEPENDENT CITIES ON THE ISLAND OF MONTRÉAL (VILLES LIÉES)
+  // =========================================================================
+  prohibitedCity({
+    slug: "baie-durfe",
+    code: "BU",
+    name: "Baie-D'Urfé",
+    neighbourhoods: ["Baie d'Urfé", "Baie-d'Urfé", "West Island"],
+    postalPrefixes: ["H9X"],
+    legalBasis: {
+      fr: "Règlement concernant les animaux n° 1063",
+      en: "Animal Control By-law No. 1063",
+    },
+    summary: {
+      fr: "Les animaux de ferme et les volailles ne sont pas autorisés en zone résidentielle à Baie-D’Urfé.",
+      en: "Farm animals and poultry are not permitted in residential zones in Baie-D’Urfé.",
+    },
+    rules: [
+      {
+        fr: "Le règlement n° 1063 encadre uniquement les animaux de compagnie domestiques (chiens, chats) et n’autorise pas la garde de poules.",
+        en: "By-law No. 1063 covers household pets (dogs, cats) and does not authorize keeping chickens.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://www.baie-durfe.qc.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Animaux — Ville de Baie-D’Urfé",
+          en: "Animals — Town of Baie-D’Urfé",
+        },
+        publisher: { fr: "Ville de Baie-D’Urfé", en: "Town of Baie-D’Urfé" },
+        url: "https://www.baie-durfe.qc.ca/services/citoyens/animaux",
+      },
+      {
+        title: {
+          fr: "Site officiel — Ville de Baie-D’Urfé",
+          en: "Official portal — Town of Baie-D’Urfé",
+        },
+        publisher: { fr: "Ville de Baie-D’Urfé", en: "Town of Baie-D’Urfé" },
+        url: "https://www.baie-durfe.qc.ca/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "beaconsfield",
+    code: "BF",
+    name: "Beaconsfield",
+    neighbourhoods: ["Beaurepaire", "Beaconsfield South", "Beacon Hill", "West Island"],
+    postalPrefixes: ["H9W"],
+    legalBasis: {
+      fr: "Règlement sur le bien-être animal BEAC-099",
+      en: "Animal Welfare By-law BEAC-099",
+    },
+    summary: {
+      fr: "Interdit. Le règlement BEAC-099 de Beaconsfield exclut expressément les volailles vivantes des animaux de compagnie permis.",
+      en: "Prohibited. Beaconsfield’s By-law BEAC-099 explicitly excludes live fowl from permitted domestic pets.",
+    },
+    rules: [
+      {
+        fr: "Les volailles vivantes (« live fowl ») sont explicitement exclues de la liste des animaux domestiques autorisés.",
+        en: "Live fowl are explicitly excluded from the list of permitted domestic pets.",
+      },
+      {
+        fr: "Ville liée indépendante : vérifiez directement auprès de la Ville de Beaconsfield pour toute modification réglementaire.",
+        en: "Independent municipality: check directly with the City of Beaconsfield for any by-law updates.",
+      },
+    ],
+    boroughUrl: "https://www.beaconsfield.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Beaconsfield",
+          en: "Municipal By-laws — City of Beaconsfield",
+        },
+        publisher: { fr: "Ville de Beaconsfield", en: "City of Beaconsfield" },
+        url: "https://www.beaconsfield.ca/fr/ma-ville/administration-et-finances/reglements-municipaux",
+      },
+      {
+        title: {
+          fr: "Portail officiel — Ville de Beaconsfield",
+          en: "Official portal — City of Beaconsfield",
+        },
+        publisher: { fr: "Ville de Beaconsfield", en: "City of Beaconsfield" },
+        url: "https://www.beaconsfield.ca/fr",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "cote-saint-luc",
+    code: "CL",
+    name: "Côte-Saint-Luc",
+    shortName: "CSL",
+    neighbourhoods: ["CSL", "Cote Saint-Luc", "Cavendish", "Meadowbrook", "Kildare"],
+    postalPrefixes: ["H4V", "H4W"],
+    legalBasis: {
+      fr: "Règlement de zonage et règlement sur les animaux (Côte-Saint-Luc)",
+      en: "Zoning By-law and Animal By-law (Côte Saint-Luc)",
+    },
+    summary: {
+      fr: "Strictement interdit. Côte-Saint-Luc prohibe la garde d’animaux de ferme ou de volailles vivantes sur tout terrain de la municipalité.",
+      en: "Strictly prohibited. Côte Saint-Luc bans keeping live farm animals or fowl on any property within city limits.",
+    },
+    rules: [
+      {
+        fr: "Il est interdit de garder des animaux de ferme ou des volailles vivantes (poules, canards, dindons) et d’en faire l’élevage.",
+        en: "Keeping live farm animals or fowl (chickens, ducks, turkeys) and poultry breeding are strictly prohibited.",
+      },
+      {
+        fr: "Il est également interdit de nourrir des volailles ou des animaux sauvages (pigeons, écureuils).",
+        en: "Feeding poultry or wild animals (pigeons, squirrels) is also prohibited.",
+      },
+    ],
+    boroughUrl: "https://cotesaintluc.org/",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Côte-Saint-Luc",
+          en: "Municipal By-laws — Côte Saint-Luc",
+        },
+        publisher: { fr: "Ville de Côte-Saint-Luc", en: "City of Côte Saint-Luc" },
+        url: "https://cotesaintluc.org/en/construction-and-renovation/bylaws/",
+      },
+      {
+        title: {
+          fr: "Site officiel — Côte-Saint-Luc",
+          en: "Official portal — Côte Saint-Luc",
+        },
+        publisher: { fr: "Ville de Côte-Saint-Luc", en: "City of Côte Saint-Luc" },
+        url: "https://cotesaintluc.org/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "dollard-des-ormeaux",
+    code: "DO",
+    name: "Dollard-des-Ormeaux",
+    shortName: "DDO",
+    neighbourhoods: ["DDO", "Dollard", "Centennial", "Westpark", "West Island"],
+    postalPrefixes: ["H9A", "H9B", "H9G"],
+    legalBasis: {
+      fr: "Règlement sur les animaux R-2025-2001",
+      en: "Animal Control By-law R-2025-2001",
+    },
+    summary: {
+      fr: "Interdit. Dollard-des-Ormeaux classe la volaille (poules, coqs, canards, oies, dindons) parmi les animaux de ferme interdits en zone résidentielle.",
+      en: "Prohibited. Dollard-des-Ormeaux classifies poultry (hens, roosters, ducks, geese, turkeys) as farm animals prohibited in residential areas.",
+    },
+    rules: [
+      {
+        fr: "Le règlement R-2025-2001 classe explicitement les poules et autres volailles comme « animaux de ferme » interdits.",
+        en: "By-law R-2025-2001 explicitly classifies chickens and other poultry as prohibited farm animals.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://ville.ddo.qc.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Dollard-des-Ormeaux",
+          en: "Municipal By-laws — Dollard-des-Ormeaux",
+        },
+        publisher: { fr: "Ville de Dollard-des-Ormeaux", en: "City of Dollard-des-Ormeaux" },
+        url: "https://ville.ddo.qc.ca/ma-ville/reglements-municipaux/",
+      },
+      {
+        title: {
+          fr: "Portail officiel — Dollard-des-Ormeaux",
+          en: "Official portal — Dollard-des-Ormeaux",
+        },
+        publisher: { fr: "Ville de Dollard-des-Ormeaux", en: "City of Dollard-des-Ormeaux" },
+        url: "https://ville.ddo.qc.ca/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "dorval",
+    code: "DV",
+    name: "Dorval",
+    neighbourhoods: ["Cité de Dorval", "Dorval Sud", "Dorval Nord", "Pine Beach", "Strathmore"],
+    postalPrefixes: ["H4Y", "H9P", "H9S"],
+    legalBasis: {
+      fr: "Règlement sur le contrôle des animaux RCM-74-2019",
+      en: "Animal Control By-law RCM-74-2019",
+    },
+    summary: {
+      fr: "Interdit. La Cité de Dorval considère les poules comme des animaux de basse-cour non autorisés en zone résidentielle.",
+      en: "Prohibited. The City of Dorval treats chickens as farm fowl and does not allow them in residential zones.",
+    },
+    rules: [
+      {
+        fr: "La garde de volailles et d’animaux de ferme n’est pas permise sur les terrains résidentiels.",
+        en: "Keeping poultry or farm animals is not permitted on residential properties.",
+      },
+      {
+        fr: "Aucun projet pilote résidentiel n’est en vigueur malgré des pétitions citoyennes antérieures.",
+        en: "No residential pilot project is in effect despite past resident petitions.",
+      },
+    ],
+    boroughUrl: "https://www.ville.dorval.qc.ca/fr",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Cité de Dorval",
+          en: "Municipal By-laws — City of Dorval",
+        },
+        publisher: { fr: "Cité de Dorval", en: "City of Dorval" },
+        url: "https://www.ville.dorval.qc.ca/fr/la-cite/administration-et-finances/reglements-municipaux",
+      },
+      {
+        title: {
+          fr: "Site officiel — Cité de Dorval",
+          en: "Official portal — City of Dorval",
+        },
+        publisher: { fr: "Cité de Dorval", en: "City of Dorval" },
+        url: "https://www.ville.dorval.qc.ca/fr",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "hampstead",
+    code: "HS",
+    name: "Hampstead",
+    neighbourhoods: ["Queen Mary", "Fleet", "Dufferin"],
+    postalPrefixes: ["H3X"],
+    legalBasis: {
+      fr: "Règlement sur les chats et les chiens n° 761 (et zonage)",
+      en: "Cats and Dogs By-law No. 761 (and Zoning By-law)",
+    },
+    summary: {
+      fr: "Interdit. Hampstead limite les animaux permis aux animaux de compagnie domestiques courants et n’autorise pas les poules.",
+      en: "Prohibited. Hampstead restricts allowed animals to standard household pets and does not allow chickens.",
+    },
+    rules: [
+      {
+        fr: "Les règlements municipaux ne prévoient aucune autorisation pour les poules ou le bétail en zone résidentielle.",
+        en: "Municipal by-laws contain no provision allowing hens or livestock in residential zones.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://www.hampstead.qc.ca/fr/",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Hampstead",
+          en: "Municipal By-laws — Town of Hampstead",
+        },
+        publisher: { fr: "Ville de Hampstead", en: "Town of Hampstead" },
+        url: "https://www.hampstead.qc.ca/fr/ville/reglements-municipaux/",
+      },
+      {
+        title: {
+          fr: "Portail officiel — Ville de Hampstead",
+          en: "Official portal — Town of Hampstead",
+        },
+        publisher: { fr: "Ville de Hampstead", en: "Town of Hampstead" },
+        url: "https://www.hampstead.qc.ca/fr/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "kirkland",
+    code: "KL",
+    name: "Kirkland",
+    neighbourhoods: ["Lacey Green", "Timberlea", "Holleuffer", "West Island"],
+    postalPrefixes: ["H9H", "H9J"],
+    legalBasis: {
+      fr: "Règlement concernant les animaux GEN-2020-54",
+      en: "Animal Control By-law GEN-2020-54",
+    },
+    summary: {
+      fr: "Interdit. Kirkland n’autorise pas la garde de poules ni d’animaux de ferme sur les propriétés résidentielles.",
+      en: "Prohibited. Kirkland does not permit keeping chickens or farm animals on residential properties.",
+    },
+    rules: [
+      {
+        fr: "Le règlement GEN-2020-54 limite la garde aux animaux de compagnie domestiques (chiens, chats, petits animaux de cage).",
+        en: "By-law GEN-2020-54 restricts keeping to domestic household pets (dogs, cats, small caged pets).",
+      },
+      {
+        fr: "Aucun projet pilote de poules urbaines n’est en vigueur à Kirkland.",
+        en: "No urban chicken pilot project is in effect in Kirkland.",
+      },
+    ],
+    boroughUrl: "https://www.ville.kirkland.qc.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Portail officiel — Ville de Kirkland",
+          en: "Official portal — Town of Kirkland",
+        },
+        publisher: { fr: "Ville de Kirkland", en: "Town of Kirkland" },
+        url: "https://www.ville.kirkland.qc.ca/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "lile-dorval",
+    code: "ID",
+    name: "L'Île-Dorval",
+    shortName: "Île-Dorval",
+    neighbourhoods: ["Île-Dorval", "Dorval Island", "Île Dorval"],
+    postalPrefixes: ["H9S"],
+    legalBasis: {
+      fr: "Réglementation municipale de la Ville de L’Île-Dorval",
+      en: "Municipal by-laws of the City of L’Île-Dorval",
+    },
+    summary: {
+      fr: "Non autorisé. Cette micro-municipalité insulaire saisonnière ne dispose d’aucun permis ou règlement autorisant la garde de poules résidentielles.",
+      en: "Not permitted. This tiny seasonal island municipality has no permit or by-law authorizing residential chickens.",
+    },
+    rules: [
+      {
+        fr: "Aucun encadrement ni permis ne permet l’élevage de volailles sur l’île.",
+        en: "No by-law or permit authorizes keeping poultry on the island.",
+      },
+      {
+        fr: "Pour toute question d’urbanisme, contactez directement le greffe de L’Île-Dorval.",
+        en: "For any zoning question, contact the City of L’Île-Dorval clerk directly.",
+      },
+    ],
+    boroughUrl: "https://liledorvalisland.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Site officiel — Ville de L’Île-Dorval",
+          en: "Official portal — City of L’Île-Dorval",
+        },
+        publisher: { fr: "Ville de L’Île-Dorval", en: "City of L’Île-Dorval" },
+        url: "https://liledorvalisland.ca/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "mont-royal",
+    code: "MR",
+    name: "Mont-Royal",
+    shortName: "VMR / TMR",
+    neighbourhoods: [
+      "Ville Mont-Royal",
+      "VMR",
+      "Town of Mount Royal",
+      "TMR",
+      "Mount Royal",
+      "Rockland",
+    ],
+    postalPrefixes: ["H3P", "H3R", "H4P"],
+    legalBasis: {
+      fr: "Règlement n° 1340 sur les chats et les chiens (et zonage)",
+      en: "Cats and Dogs By-law No. 1340 (and Zoning By-law)",
+    },
+    summary: {
+      fr: "Interdit. Ville de Mont-Royal n’autorise pas la garde de poules ni d’animaux de ferme dans ses zones résidentielles.",
+      en: "Prohibited. Town of Mount Royal does not allow keeping chickens or farm animals in residential zones.",
+    },
+    rules: [
+      {
+        fr: "La réglementation animale (n° 1340) porte sur les chiens et les chats; les animaux de ferme ne sont pas permis en zone résidentielle.",
+        en: "Animal By-law No. 1340 governs dogs and cats; farm animals are not permitted in residential districts.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://www.ville.mont-royal.qc.ca/fr",
+    sources: [
+      {
+        title: {
+          fr: "Animaux — Ville de Mont-Royal",
+          en: "Animals — Town of Mount Royal",
+        },
+        publisher: { fr: "Ville de Mont-Royal", en: "Town of Mount Royal" },
+        url: "https://www.ville.mont-royal.qc.ca/fr/ma-ville/securite-publique-et-civile/animaux",
+      },
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Mont-Royal",
+          en: "Municipal By-laws — Town of Mount Royal",
+        },
+        publisher: { fr: "Ville de Mont-Royal", en: "Town of Mount Royal" },
+        url: "https://www.ville.mont-royal.qc.ca/fr/ma-ville/vie-democratique/reglements-municipaux",
+      },
+    ],
+  }),
+  {
+    slug: "montreal-est",
+    code: "ME",
+    kind: "city",
+    name: "Montréal-Est",
+    neighbourhoods: ["Montreal East", "Montreal-Est", "Est de l'île", "Notre-Dame Est"],
+    postalPrefixes: ["H1B"],
+    status: "allowed",
+    badgeNote: {
+      fr: "Permis 25 $ · quota municipal",
+      en: "$25 permit · municipal cap",
+    },
+    hens: { min: 1, max: 4 },
+    roostersAllowed: false,
+    coopCap: null,
+    legalBasis: {
+      fr: "Règlement n° 738 (modifié 738-12) et Règlement de zonage n° 58-2016",
+      en: "By-law No. 738 (amended 738-12) & Zoning By-law No. 58-2016",
+    },
+    effectiveSince: {
+      fr: "En vigueur (règlement n° 738-12)",
+      en: "In force (By-law No. 738-12)",
+    },
+    registration: {
+      fr: "Demande obligatoire auprès des Services citoyens de Montréal-Est avant l’implantation du poulailler; frais de 25 $ une fois la demande acceptée (selon le plafond de poulaillers disponibles).",
+      en: "Mandatory application through Montréal-Est Citizen Services before installing a coop; $25 fee upon approval (subject to municipal coop cap availability).",
+    },
+    placement: {
+      fr: "Un poulailler sur le terrain d’une résidence principale (ou usage public/communautaire) dans les zones autorisées par le règlement de zonage n° 58-2016.",
+      en: "One coop on the lot of a principal residence (or public/community use) in zones permitted under Zoning By-law No. 58-2016.",
+    },
+    dimensions: {
+      fr: "Normes d’implantation et de superficie du poulailler et de l’enclos encadrées par le règlement de zonage n° 58-2016 (min. 0,37 m²/poule à l’intérieur et 0,92 m²/poule dans l’enclos).",
+      en: "Coop and outdoor run placement and sizing governed by Zoning By-law No. 58-2016 (min. 0.37 m²/hen indoors and 0.92 m²/hen in run).",
+    },
+    summary: {
+      fr: "Autorisé à Montréal-Est (ville liée) : jusqu’à 4 poules par résidence principale, avec demande d’implantation (frais de 25 $), sous réserve du nombre maximal de poulaillers permis sur le territoire.",
+      en: "Allowed in Montréal-Est (independent city): up to 4 hens per principal residence with a coop permit ($25 fee), subject to the municipal cap on coops.",
+    },
+    rules: [
+      {
+        fr: "Maximum de 4 poules par lieu de résidence principale (selon le plafond de poulaillers disponibles à Montréal-Est).",
+        en: "Maximum of 4 hens per principal residence (subject to the city-wide coop cap in Montréal-Est).",
+      },
+      {
+        fr: "Demande préalable obligatoire auprès des Services citoyens; frais de 25 $ applicables après acceptation.",
+        en: "Prior approval required through Citizen Services; $25 fee applies once approved.",
+      },
+      {
+        fr: "Coqs interdits; commerce de poules ou vente d’œufs interdits.",
+        en: "Roosters prohibited; commercial sale of chickens or eggs prohibited.",
+      },
+      {
+        fr: "L’implantation du poulailler doit respecter les zones et normes du règlement de zonage n° 58-2016.",
+        en: "Coop placement must comply with permitted zones and standards in Zoning By-law No. 58-2016.",
+      },
+    ],
+    sources: [
+      {
+        title: {
+          fr: "Animaux (section Poules) — Ville de Montréal-Est",
+          en: "Animals (Chickens section, in French) — City of Montréal-Est",
+        },
+        publisher: { fr: "Ville de Montréal-Est", en: "City of Montréal-Est" },
+        url: "https://ville.montreal-est.qc.ca/environnement/animaux/",
+      },
+      {
+        title: {
+          fr: "Réglementation municipale — Ville de Montréal-Est",
+          en: "Municipal By-laws — City of Montréal-Est",
+        },
+        publisher: { fr: "Ville de Montréal-Est", en: "City of Montréal-Est" },
+        url: "https://ville.montreal-est.qc.ca/vie-democratique/reglementation/",
+      },
+    ],
+    boroughUrl: "https://ville.montreal-est.qc.ca/",
+  },
+  prohibitedCity({
+    slug: "montreal-ouest",
+    code: "MO",
+    name: "Montréal-Ouest",
+    shortName: "MoWest",
+    neighbourhoods: ["Montreal West", "MoWest", "Westminster"],
+    postalPrefixes: ["H4X"],
+    legalBasis: {
+      fr: "Règlements sur les animaux et le zonage (Montréal-Ouest)",
+      en: "Animal and Zoning By-laws (Montreal West)",
+    },
+    summary: {
+      fr: "Interdit. La Ville de Montréal-Ouest limite les permis animaliers aux chiens et aux chats et n’autorise pas les poules ni les poulaillers.",
+      en: "Prohibited. The Town of Montreal West restricts pet permits to dogs and cats and does not allow chickens or coops.",
+    },
+    rules: [
+      {
+        fr: "Les règlements municipaux ne prévoient aucune autorisation pour la garde de volailles ou d’animaux agricoles.",
+        en: "Municipal by-laws contain no provisions permitting poultry or agricultural animals.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://montreal-ouest.ca/en/",
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Montréal-Ouest",
+          en: "Municipal By-laws — Town of Montreal West",
+        },
+        publisher: { fr: "Ville de Montréal-Ouest", en: "Town of Montreal West" },
+        url: "https://montreal-ouest.ca/fr/services-aux-residents/services-administratifs/reglements-municipaux/",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "pointe-claire",
+    code: "PC",
+    name: "Pointe-Claire",
+    neighbourhoods: [
+      "Village de Pointe-Claire",
+      "Pointe-Claire Village",
+      "Valois",
+      "Cedar Park",
+      "Lakeside",
+      "Fairview",
+      "West Island",
+    ],
+    postalPrefixes: ["H9R"],
+    legalBasis: {
+      fr: "Règlement de zonage (chap. 6, art. 6.10 — Garde d’animaux)",
+      en: "Zoning By-law (Ch. 6, s. 6.10 — Keeping of animals)",
+    },
+    summary: {
+      fr: "Interdit. À Pointe-Claire, l’article 6.10 du règlement de zonage interdit tout bâtiment accessoire destiné à garder des animaux autres que des animaux domestiques.",
+      en: "Prohibited. In Pointe-Claire, section 6.10 of the Zoning By-law bans any accessory structure designed to house animals other than household pets.",
+    },
+    rules: [
+      {
+        fr: "À l’exception des animaleries, tout bâtiment ou abri conçu pour garder des animaux non domestiques (incluant poules et bétail) est interdit.",
+        en: "Except for pet stores, any building or shelter designed to house non-domestic animals (including hens and livestock) is prohibited.",
+      },
+      {
+        fr: "Aucun projet pilote de poules urbaines n’est en vigueur à Pointe-Claire.",
+        en: "No urban chicken pilot project is currently in effect in Pointe-Claire.",
+      },
+    ],
+    boroughUrl: "https://www.pointe-claire.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Animaux domestiques — Ville de Pointe-Claire",
+          en: "Domestic Animals — City of Pointe-Claire",
+        },
+        publisher: { fr: "Ville de Pointe-Claire", en: "City of Pointe-Claire" },
+        url: "https://www.pointe-claire.ca/faune-flore-et-especes/animaux-domestiques",
+      },
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Pointe-Claire",
+          en: "Municipal By-laws — City of Pointe-Claire",
+        },
+        publisher: { fr: "Ville de Pointe-Claire", en: "City of Pointe-Claire" },
+        url: "https://www.pointe-claire.ca/affaires-juridiques/reglements-municipaux",
+      },
+    ],
+  }),
+  prohibitedCity({
+    slug: "sainte-anne-de-bellevue",
+    code: "BV",
+    name: "Sainte-Anne-de-Bellevue",
+    shortName: "Ste-Anne-de-Bellevue",
+    neighbourhoods: [
+      "Ste-Anne-de-Bellevue",
+      "Sainte-Anne",
+      "Campus Macdonald",
+      "Macdonald Campus",
+      "West Island",
+    ],
+    postalPrefixes: ["H9X"],
+    legalBasis: {
+      fr: "Règlement sur les animaux (n° 882) et règlement de zonage",
+      en: "Animal By-law (No. 882) & Zoning By-law",
+    },
+    summary: {
+      fr: "Interdit en zone résidentielle. Les dispositions sur la volaille ne visent que les zones agricoles ou usages fermiers autorisés.",
+      en: "Prohibited in residential zones. Poultry provisions apply only to designated agricultural or farm zones.",
+    },
+    rules: [
+      {
+        fr: "La garde de poules n’est pas autorisée comme usage accessoire résidentiel dans les quartiers urbains.",
+        en: "Keeping chickens is not permitted as a residential accessory use in urban neighbourhoods.",
+      },
+      {
+        fr: "Les usages avicoles relèvent exclusivement des zones agricoles (ex. secteur du campus Macdonald).",
+        en: "Poultry keeping is limited strictly to agricultural zones (e.g. Macdonald Campus area).",
+      },
+    ],
+    boroughUrl: "https://www.ville.sainte-anne-de-bellevue.qc.ca/",
+    sources: [
+      {
+        title: {
+          fr: "Animaux — Ville de Sainte-Anne-de-Bellevue",
+          en: "Animals — City of Sainte-Anne-de-Bellevue",
+        },
+        publisher: { fr: "Ville de Sainte-Anne-de-Bellevue", en: "City of Sainte-Anne-de-Bellevue" },
+        url: "https://www.ville.sainte-anne-de-bellevue.qc.ca/citoyens/services/securite-publique/animaux",
+      },
+      {
+        title: {
+          fr: "Site officiel — Sainte-Anne-de-Bellevue",
+          en: "Official portal — Sainte-Anne-de-Bellevue",
+        },
+        publisher: { fr: "Ville de Sainte-Anne-de-Bellevue", en: "City of Sainte-Anne-de-Bellevue" },
+        url: "https://www.ville.sainte-anne-de-bellevue.qc.ca/",
+      },
+    ],
+  }),
+  {
+    slug: "senneville",
+    code: "SV",
+    kind: "city",
+    name: "Senneville",
+    neighbourhoods: ["Village de Senneville", "Parc-nature du Cap-Saint-Jacques", "West Island"],
+    postalPrefixes: ["H9X"],
+    status: "restricted",
+    badgeNote: {
+      fr: "Zone RR-02 seulement",
+      en: "Zone RR-02 only",
+    },
+    hens: { min: 1, max: 3 },
+    roostersAllowed: false,
+    coopCap: null,
+    legalBasis: {
+      fr: "Règlement de zonage n° 448 (art. 2.3.5 — Zone RR-02)",
+      en: "Zoning By-law No. 448 (s. 2.3.5 — Zone RR-02)",
+    },
+    effectiveSince: {
+      fr: "Règlement de zonage n° 448",
+      en: "Zoning By-law No. 448",
+    },
+    registration: {
+      fr: "Vérifiez que votre lot se trouve bien dans la zone résidentielle rurale RR-02 auprès du service d’urbanisme de Senneville avant toute installation.",
+      en: "Confirm with Senneville’s urban planning department that your lot is in rural residential zone RR-02 before installing a coop.",
+    },
+    placement: {
+      fr: "Usage accessoire à l’habitation autorisé exclusivement dans la zone RR-02 (résidentielle rurale); bâtiment accessoire soumis aux marges du règlement n° 448.",
+      en: "Accessory residential use allowed exclusively in zone RR-02 (rural residential); accessory coop must meet By-law No. 448 setbacks.",
+    },
+    dimensions: {
+      fr: "Bâtiment accessoire conforme aux normes du règlement de zonage n° 448 du Village de Senneville.",
+      en: "Accessory structure must meet Village of Senneville Zoning By-law No. 448 standards.",
+    },
+    summary: {
+      fr: "Autorisé uniquement dans la zone résidentielle rurale RR-02 (article 2.3.5 du règlement de zonage n° 448) : maximum 3 poules (femelles), aucun coq ni autre animal de ferme.",
+      en: "Allowed exclusively in rural residential zone RR-02 (section 2.3.5 of Zoning By-law No. 448): maximum 3 hens (females only), no roosters or other farm animals.",
+    },
+    rules: [
+      {
+        fr: "Autorisé uniquement dans la zone RR-02 à titre d’usage accessoire à l’habitation (interdit dans les autres zones résidentielles).",
+        en: "Permitted only in zone RR-02 as an accessory residential use (prohibited in all other residential zones).",
+      },
+      {
+        fr: "Maximum de 3 poules (femelles) par terrain.",
+        en: "Maximum of 3 hens (females only) per lot.",
+      },
+      {
+        fr: "Coqs et tout autre animal de ferme strictement interdits.",
+        en: "Roosters and all other farm animals strictly prohibited.",
+      },
+    ],
+    sources: [
+      {
+        title: {
+          fr: "Règlements municipaux (Zonage n° 448) — Village de Senneville",
+          en: "Municipal By-laws (Zoning No. 448) — Village of Senneville",
+        },
+        publisher: { fr: "Village de Senneville", en: "Village of Senneville" },
+        url: "https://www.senneville.ca/municipalite/reglementation-et-politiques/reglements-municipaux/",
+      },
+      {
+        title: {
+          fr: "Gestion animalière — Village de Senneville",
+          en: "Animal Management — Village of Senneville",
+        },
+        publisher: { fr: "Village de Senneville", en: "Village of Senneville" },
+        url: "https://www.senneville.ca/services/gestion-animaliere/",
+      },
+    ],
+    boroughUrl: "https://www.senneville.ca/",
+  },
+  prohibitedCity({
+    slug: "westmount",
+    code: "WM",
+    name: "Westmount",
+    neighbourhoods: ["Victoria Village", "Village Victoria", "Greene", "Summit Woods", "Glen"],
+    postalPrefixes: ["H3Y", "H3Z"],
+    legalBasis: {
+      fr: "Règlement sur les animaux n° 1522 et zonage (Westmount)",
+      en: "Animal By-law No. 1522 and Zoning By-law (Westmount)",
+    },
+    summary: {
+      fr: "Interdit. Les règlements de Westmount ne permettent ni les animaux de ferme ni les poules sur les propriétés résidentielles.",
+      en: "Prohibited. Westmount’s by-laws do not permit farm animals or chickens on residential properties.",
+    },
+    rules: [
+      {
+        fr: "La réglementation municipale (n° 1522) vise les animaux domestiques (chiens, chats) et n’autorise pas la volaille.",
+        en: "Municipal regulations (No. 1522) govern domestic pets (dogs, cats) and do not authorize poultry.",
+      },
+      {
+        fr: "Ville liée indépendante : le règlement 21-012 de la Ville de Montréal ne s’applique pas.",
+        en: "Independent municipality: City of Montréal By-law 21-012 does not apply.",
+      },
+    ],
+    boroughUrl: "https://westmount.org/fr",
+    sources: [
+      {
+        title: {
+          fr: "Animaux — Ville de Westmount",
+          en: "Animals — City of Westmount",
+        },
+        publisher: { fr: "Ville de Westmount", en: "City of Westmount" },
+        url: "https://westmount.org/fr/services/services-municipaux/animaux",
+      },
+      {
+        title: {
+          fr: "Règlements municipaux — Ville de Westmount",
+          en: "Municipal By-laws — City of Westmount",
+        },
+        publisher: { fr: "Ville de Westmount", en: "City of Westmount" },
+        url: "https://westmount.org/fr/reglements",
+      },
+    ],
   }),
 ];

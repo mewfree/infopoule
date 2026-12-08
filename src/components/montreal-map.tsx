@@ -7,13 +7,24 @@ import { getDict } from "../i18n.ts";
 const FILL_BASE: Record<ChickenStatus, string> = {
   allowed: "fill-positive/85 hover:fill-positive",
   pilot: "fill-yolk/85 hover:fill-yolk",
+  restricted: "fill-yolk/75 hover:fill-yolk",
   prohibited: "fill-wash hover:fill-line",
 };
 
 const FILL_SELECTED: Record<ChickenStatus, string> = {
   allowed: "fill-positive",
   pilot: "fill-yolk",
+  restricted: "fill-yolk",
   prohibited: "fill-negative/30",
+};
+
+const OPEN_TAG: Record<string, string> = {
+  "rosemont-la-petite-patrie": "RPP",
+  "ahuntsic-cartierville": "AC",
+  "mercier-hochelaga-maisonneuve": "MHM",
+  "riviere-des-prairies-pointe-aux-trembles": "RDP",
+  "montreal-est": "ME",
+  senneville: "SV",
 };
 
 type Props = {
@@ -43,26 +54,29 @@ export function MontrealMap({
         {hovered ? (
           <p className="text-ink">
             <span className="font-medium">{hovered.name}</span>
-            <span className="text-muted"> — {t.statusLabel[hovered.status]}</span>
+            <span className="text-muted">
+              {" "}
+              ({t.kindLabel[hovered.kind].toLowerCase()}) — {t.statusLabel[hovered.status]}
+            </span>
           </p>
         ) : (
           <p className="text-muted">
             {locale === "fr"
-              ? "Cliquez un arrondissement sur la carte."
-              : "Click a borough on the map."}
+              ? "Cliquez un arrondissement ou une ville liée sur la carte."
+              : "Click any borough or independent city on the map."}
           </p>
         )}
       </div>
 
-      {/* Frameless SVG map directly on paper */}
+      {/* Full Island of Montréal SVG (all 34 territories) */}
       <svg
         viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
         className="block h-auto w-full select-none"
         role="img"
         aria-label={
           locale === "fr"
-            ? "Carte des 19 arrondissements de Montréal"
-            : "Map of Montréal’s 19 boroughs"
+            ? "Carte des 34 arrondissements et villes liées de l’île de Montréal"
+            : "Map of all 34 boroughs and independent cities on the Island of Montréal"
         }
       >
         <defs>
@@ -87,15 +101,15 @@ export function MontrealMap({
         </defs>
 
         <text
-          x="220"
-          y="42"
+          x="265"
+          y="38"
           className="fill-muted/50 font-mono text-[10px] uppercase tracking-[0.14em]"
         >
           Rivière des Prairies
         </text>
         <text
-          x="545"
-          y="418"
+          x="585"
+          y="404"
           className="fill-muted/50 font-mono text-[10px] uppercase tracking-[0.14em]"
         >
           {locale === "fr" ? "Fleuve Saint-Laurent" : "St. Lawrence River"}
@@ -122,7 +136,7 @@ export function MontrealMap({
               className="cursor-pointer focus:outline-none"
               tabIndex={0}
               role="button"
-              aria-label={`${borough.name} — ${t.statusLabel[borough.status]}`}
+              aria-label={`${borough.name} (${t.kindLabel[borough.kind]}) — ${t.statusLabel[borough.status]}`}
               aria-pressed={isSelected}
               onMouseEnter={() => setHoveredSlug(borough.slug)}
               onMouseLeave={() => setHoveredSlug((cur) => (cur === borough.slug ? null : cur))}
@@ -141,7 +155,7 @@ export function MontrealMap({
                 fill={isLachine ? "url(#lachine-hatch)" : undefined}
                 className={`transition-colors duration-100 ${fillClass}`}
                 stroke={isSelected || isHovered ? "var(--color-ink)" : "var(--color-paper)"}
-                strokeWidth={isSelected ? 2.5 : isHovered ? 1.8 : 1.3}
+                strokeWidth={isSelected ? 2.5 : isHovered ? 1.8 : 1.2}
                 strokeLinejoin="round"
                 opacity={isDimmed ? 0.25 : 1}
               />
@@ -149,8 +163,8 @@ export function MontrealMap({
           );
         })}
 
-        {/* Clean map callout codes on the 4 open boroughs */}
-        {BOROUGHS.filter((b) => b.status === "allowed" || b.status === "pilot").map((borough) => {
+        {/* Clean map codes on the 6 territories where hens are allowed / piloted / restricted */}
+        {BOROUGHS.filter((b) => b.status !== "prohibited").map((borough) => {
           const shape = BOROUGH_SHAPES[borough.slug];
           if (!shape) return null;
           const isSelected = selectedSlug === borough.slug;
@@ -161,18 +175,9 @@ export function MontrealMap({
             borough.slug === "rosemont-la-petite-patrie"
               ? -4
               : borough.slug === "mercier-hochelaga-maisonneuve"
-                ? 8
+                ? 6
                 : 0;
           const dy = borough.slug === "riviere-des-prairies-pointe-aux-trembles" ? 6 : 0;
-
-          const tag =
-            borough.slug === "rosemont-la-petite-patrie"
-              ? "RPP"
-              : borough.slug === "ahuntsic-cartierville"
-                ? "AC"
-                : borough.slug === "mercier-hochelaga-maisonneuve"
-                  ? "MHM"
-                  : "RDP";
 
           return (
             <text
@@ -186,13 +191,13 @@ export function MontrealMap({
               strokeWidth="2.5"
               opacity={isDimmed ? 0.25 : 1}
             >
-              {tag}
+              {OPEN_TAG[borough.slug] ?? borough.code}
             </text>
           );
         })}
 
         {/* Minimal compass arrow (Montréal 34° orientation) */}
-        <g transform="translate(772, 392)" className="pointer-events-none opacity-55">
+        <g transform="translate(812, 376)" className="pointer-events-none opacity-55">
           <g transform="rotate(34)">
             <line x1="0" y1="12" x2="0" y2="-12" stroke="var(--color-ink)" strokeWidth="1.4" />
             <polygon points="0,-14 3.5,-6 -3.5,-6" fill="var(--color-ink)" />
@@ -207,15 +212,18 @@ export function MontrealMap({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-2.5 font-mono text-[11px] text-muted">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 bg-positive" aria-hidden="true" />
-          <span className="text-ink">{t.statusLabel.allowed}</span> (1)
+          <span className="text-ink">{t.statusLabel.allowed}</span> (2)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 bg-yolk" aria-hidden="true" />
-          <span className="text-ink">{t.statusLabel.pilot}</span> (3)
+          <span className="text-ink">
+            {locale === "fr" ? "Pilote / zone restreinte" : "Pilot / restricted zone"}
+          </span>{" "}
+          (4)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 border border-line bg-wash" aria-hidden="true" />
-          <span>{t.statusLabel.prohibited}</span> (15)
+          <span>{t.statusLabel.prohibited}</span> (28)
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span

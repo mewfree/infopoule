@@ -5,6 +5,7 @@ import { getDict } from "../i18n.ts";
 const VERDICT_WORD: Record<ChickenStatus, { fr: string; en: string; color: string }> = {
   allowed: { fr: "Oui.", en: "Yes.", color: "text-positive" },
   pilot: { fr: "Projet pilote.", en: "Pilot project.", color: "text-caution" },
+  restricted: { fr: "Zone restreinte.", en: "Restricted zone.", color: "text-caution" },
   prohibited: { fr: "Non.", en: "No.", color: "text-negative" },
 };
 
@@ -45,7 +46,10 @@ export function BoroughDetail({ borough, locale, onClose }: Props) {
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className={`font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl ${verdict.color}`}>
+          <p className="kicker mb-1.5">{t.kindFull[borough.kind]}</p>
+          <p
+            className={`font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl ${verdict.color}`}
+          >
             {verdict[locale]}
           </p>
           <h2 id="borough-verdict-title" className="mt-2.5 text-xl font-semibold tracking-tight text-ink">
@@ -99,7 +103,11 @@ export function BoroughDetail({ borough, locale, onClose }: Props) {
                   {locale === "fr" ? "Œufs estimés / an" : "Est. eggs / year"}
                 </dt>
                 <dd className="flex items-center gap-3 font-mono text-xs">
-                  <span className="inline-flex items-center gap-1" role="group" aria-label={t.detail.hensLabel}>
+                  <span
+                    className="inline-flex items-center gap-1"
+                    role="group"
+                    aria-label={t.detail.hensLabel}
+                  >
                     {henChoices.map((n) => (
                       <button
                         key={n}

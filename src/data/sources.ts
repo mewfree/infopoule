@@ -1,4 +1,4 @@
-import type { ReconstitutedCity, SourceRef } from "./types.ts";
+import type { SourceRef } from "./types.ts";
 
 export const DATA_VERIFIED_AT = {
   fr: "7 décembre 2026",
@@ -70,6 +70,14 @@ export const CITY_WIDE_SOURCES = {
     },
     url: "https://cultivetaville.com/fr/encyclopedie/petits-elevages-urbains--garde-poules-pondeuses/",
   },
+  openDataBoundaries: {
+    title: {
+      fr: "Limites administratives de l’agglomération de Montréal (GeoJSON)",
+      en: "Montréal agglomeration administrative boundaries (GeoJSON)",
+    },
+    publisher: { fr: "Données ouvertes de Montréal", en: "Montréal Open Data" },
+    url: "https://www.donneesquebec.ca/recherche/dataset/vmtl-limites-administratives-agglomeration",
+  },
 } satisfies Record<string, SourceRef>;
 
 export const REFERENCE_SOURCES: SourceRef[] = [
@@ -79,26 +87,5 @@ export const REFERENCE_SOURCES: SourceRef[] = [
   CITY_WIDE_SOURCES.authorizedSpeciesFr,
   CITY_WIDE_SOURCES.mapaq,
   CITY_WIDE_SOURCES.cultiveTaVille,
-];
-
-/**
- * The 15 reconstituted municipalities (villes liées) on the Island of Montréal.
- * They are NOT boroughs of the City of Montréal and are not governed by By-law 21-012.
- */
-export const RECONSTITUTED_CITIES: ReconstitutedCity[] = [
-  { name: "Baie-D'Urfé", aliases: ["Baie d'Urfe", "Baie-D'Urfe"] },
-  { name: "Beaconsfield", aliases: [] },
-  { name: "Côte-Saint-Luc", aliases: ["CSL", "Cote-Saint-Luc", "Cote Saint Luc"] },
-  { name: "Dollard-des-Ormeaux", aliases: ["DDO", "Dollard des Ormeaux"] },
-  { name: "Dorval", aliases: [] },
-  { name: "Hampstead", aliases: [] },
-  { name: "Kirkland", aliases: [] },
-  { name: "L'Île-Dorval", aliases: ["Ile-Dorval", "Dorval Island"] },
-  { name: "Mont-Royal", aliases: ["Ville Mont-Royal", "VMR", "Town of Mount Royal", "TMR", "Mount Royal"] },
-  { name: "Montréal-Est", aliases: ["Montreal-Est", "Montreal East"] },
-  { name: "Montréal-Ouest", aliases: ["Montreal-Ouest", "Montreal West", "MoWest"] },
-  { name: "Pointe-Claire", aliases: ["Pointe Claire"] },
-  { name: "Sainte-Anne-de-Bellevue", aliases: ["Ste-Anne-de-Bellevue", "Sainte Anne de Bellevue"] },
-  { name: "Senneville", aliases: [] },
-  { name: "Westmount", aliases: [] },
+  CITY_WIDE_SOURCES.openDataBoundaries,
 ];

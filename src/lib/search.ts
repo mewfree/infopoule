@@ -1,6 +1,5 @@
 import { BOROUGHS } from "../data/boroughs.ts";
-import { RECONSTITUTED_CITIES } from "../data/sources.ts";
-import type { Borough, ChickenStatus, ReconstitutedCity } from "../data/types.ts";
+import type { Borough, ChickenStatus } from "../data/types.ts";
 
 export function normalizeText(input: string): string {
   return input
@@ -25,19 +24,6 @@ export type BoroughMatch = {
 
 export type StatusFilter = "all" | ChickenStatus;
 
-export function findReconstitutedCity(query: string): ReconstitutedCity | null {
-  const q = normalizeText(query);
-  if (q.length < 2) return null;
-
-  for (const city of RECONSTITUTED_CITIES) {
-    const candidates = [city.name, ...city.aliases].map(normalizeText);
-    if (candidates.some((c) => c === q || (q.length >= 3 && c.includes(q)))) {
-      return city;
-    }
-  }
-  return null;
-}
-
 export function searchBoroughs(
   query: string,
   statusFilter: StatusFilter = "all",
@@ -55,7 +41,7 @@ export function searchBoroughs(
     }));
   }
 
-  // Extract potential Canadian postal FSA (e.g. "h2s" or "h2s 1x1" -> "h2s")
+  // Extract potential Canadian postal FSA (e.g. "h2s" or "h2s 1x1" -> "H2S")
   const compact = q.replace(/\s+/g, "");
   const fsaMatch = /^([a-z]\d[a-z])/.exec(compact);
   const fsa = fsaMatch ? fsaMatch[1].toUpperCase() : null;

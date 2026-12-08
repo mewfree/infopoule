@@ -4,12 +4,14 @@ import { getDict } from "../i18n.ts";
 const SWATCH: Record<ChickenStatus, string> = {
   allowed: "bg-positive",
   pilot: "bg-yolk",
+  restricted: "bg-yolk",
   prohibited: "bg-negative",
 };
 
 const TEXT: Record<ChickenStatus, string> = {
   allowed: "text-positive",
   pilot: "text-caution",
+  restricted: "text-caution",
   prohibited: "text-negative",
 };
 

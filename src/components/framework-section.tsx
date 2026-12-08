@@ -1,4 +1,4 @@
-import { RECONSTITUTED_CITIES, REFERENCE_SOURCES } from "../data/sources.ts";
+import { REFERENCE_SOURCES } from "../data/sources.ts";
 import type { Locale } from "../data/types.ts";
 import { getDict } from "../i18n.ts";
 
@@ -17,18 +17,7 @@ export function FrameworkSection({ locale }: { locale: Locale }) {
         </h2>
         <p className="text-sm leading-relaxed text-muted">{t.framework.body1}</p>
         <p className="text-sm leading-relaxed text-muted">{t.framework.body2}</p>
-
-        <details className="border-t border-line pt-3">
-          <summary className="cursor-pointer text-sm font-medium text-ink">
-            {t.framework.reconstitutedHeading}
-          </summary>
-          <p className="mt-2 text-xs leading-relaxed text-muted">
-            {t.framework.reconstitutedIntro}
-          </p>
-          <p className="mt-2 font-mono text-[11px] leading-relaxed text-ink">
-            {RECONSTITUTED_CITIES.map((c) => c.name).join(" · ")}
-          </p>
-        </details>
+        <p className="text-sm leading-relaxed text-muted">{t.framework.body3}</p>
       </div>
 
       <div className="lg:col-span-5">

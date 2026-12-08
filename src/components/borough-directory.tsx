@@ -28,29 +28,41 @@ export function BoroughDirectory({
     all: BOROUGHS.length,
     allowed: BOROUGHS.filter((b) => b.status === "allowed").length,
     pilot: BOROUGHS.filter((b) => b.status === "pilot").length,
+    restricted: BOROUGHS.filter((b) => b.status === "restricted").length,
     prohibited: BOROUGHS.filter((b) => b.status === "prohibited").length,
   };
 
   const isGrouped = !query.trim() && statusFilter === "all";
   const permittedMatches = isGrouped
-    ? matches.filter((m) => m.borough.status === "allowed" || m.borough.status === "pilot")
+    ? matches
+        .filter((m) => m.borough.status !== "prohibited")
+        .sort((a, b) => a.borough.name.localeCompare(b.borough.name, "fr-CA"))
     : [];
   const prohibitedMatches = isGrouped
-    ? matches.filter((m) => m.borough.status === "prohibited")
+    ? matches
+        .filter((m) => m.borough.status === "prohibited")
+        .sort((a, b) => a.borough.name.localeCompare(b.borough.name, "fr-CA"))
     : [];
 
   const filters: { id: StatusFilter; label: string; count: number }[] = [
     { id: "all", label: t.search.allFilter, count: counts.all },
     { id: "allowed", label: t.statusLabel.allowed, count: counts.allowed },
     { id: "pilot", label: t.statusLabel.pilot, count: counts.pilot },
+    { id: "restricted", label: t.statusLabel.restricted, count: counts.restricted },
     { id: "prohibited", label: t.statusLabel.prohibited, count: counts.prohibited },
   ];
 
   return (
-    <section id="directory" aria-label={t.table.borough} className="space-y-6 border-t border-ink pt-6">
+    <section
+      id="directory"
+      aria-label={t.table.territory}
+      className="space-y-6 border-t border-ink pt-6"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
-          {locale === "fr" ? "Les 19 arrondissements" : "All 19 boroughs"}
+          {locale === "fr"
+            ? "Les 34 territoires de l’île"
+            : "All 34 territories on the island"}
         </h2>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold tracking-wide">
@@ -144,11 +156,18 @@ function IndexList({
                 }}
                 aria-current={isSelected ? "page" : undefined}
                 className={`group grid grid-cols-1 gap-1.5 py-3 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-4 ${
-                  isSelected ? "bg-wash px-2.5 -mx-2.5" : "hover:bg-wash/60 hover:px-2.5 hover:-mx-2.5"
+                  isSelected
+                    ? "bg-wash px-2.5 -mx-2.5"
+                    : "hover:bg-wash/60 hover:px-2.5 hover:-mx-2.5"
                 }`}
               >
                 <div className="sm:col-span-5">
                   <span className="text-[15px] font-medium text-ink">{borough.name}</span>
+                  {borough.kind === "city" ? (
+                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.04em] text-muted">
+                      {t.kindLabel.city}
+                    </span>
+                  ) : null}
                   {borough.badgeNote ? (
                     <span className="ml-2 font-mono text-[11px] text-caution">
                       ({borough.badgeNote[locale]})
